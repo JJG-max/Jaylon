@@ -10,9 +10,6 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-12">
       <Logo />
       <h1 className="mt-8 font-serif text-4xl">Welcome back</h1>
-      <p className="mt-2 text-sm text-ink-soft">
-        Demo login, after you seed: demo@duenorth.app / North-demo-2026
-      </p>
       <div className="mt-6">
         <Suspense fallback={<p>Loading…</p>}>
           <LoginForm />
@@ -20,6 +17,9 @@ export default function LoginPage() {
       </div>
       <p className="mt-4 text-sm text-ink-soft">
         New here? <Link href="/signup" className="text-pine">Create an account</Link>
+      </p>
+      <p className="mt-2 text-sm text-ink-soft">
+        <Link href="/forgot-password" className="text-pine">Forgot your password?</Link>
       </p>
     </main>
   );

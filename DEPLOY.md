@@ -50,7 +50,6 @@ npm run typecheck && npm run lint && npm test && npm run build
 Repeat Stripe steps 2-4 in **live mode** (new product/price, live `sk_live_...`, a **new** webhook endpoint with its own `whsec_`), replace the three Stripe env vars on Vercel, redeploy, and do one real small purchase and refund. Replace the demo GST number in Settings before showing the app to anyone. Connect Resend on a domain you own before emailing real clients, and review CASL consent for any automatic reminders.
 
 ## Known gaps (found by reading the code, see PR description)
-- No `/auth/callback` route: the email-confirmation link lands on `/login` (`emailRedirectTo`) and the user then logs in manually. Works, but there is no password-reset page either. Not tested against a real Supabase project.
+- Auth callback (`/auth/callback`), `/forgot-password` and `/reset-password` exist. They build and respond locally, but the full email flow (confirm link, reset link) has not been tested against a real Supabase project with real email delivery. In Supabase -> Authentication -> URL Configuration add `https://<your-domain>/auth/callback` (covered by `https://<your-domain>/**`).
 - Dependencies flagged by `npm audit`: `zod` (high, runtime, fix needs v4 major), `vitest`/`tinypool` (dev only). Not changed here.
-- `package-lock.json` should be committed after `npm install` on your own machine.
 - Origin note: Vercel's Git integration reads GitHub/GitLab/Bitbucket. If the repo only lives on Cursor Origin, connect Vercel to Origin through Cursor's flow, or deploy with `npx vercel` from this folder. Do not mirror to GitHub just for this unless you want to.

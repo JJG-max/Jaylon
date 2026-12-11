@@ -31,7 +31,7 @@ export async function signUp(_prev: { error: string } | null, formData: FormData
     password,
     options: {
       data: { full_name: fullName, business_name: businessName },
-      emailRedirectTo: `${appUrl()}/login`,
+      emailRedirectTo: `${appUrl()}/auth/callback?next=/app`,
     },
   })
   if (error) {
@@ -52,4 +52,31 @@ export async function signOut() {
   const supabase = await createClient()
   await supabase.auth.signOut()
   redirect("/")
+}
+
+export async function requestPasswordReset(_prev: { error?: string; message?: string } | null, formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase()
+  if (!email.includes("@")) return { error: "Enter the email you signed up with." }
+
+  const supabase = await createClient()
+  await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${appUrl()}/auth/callback?next=/reset-password`,
+  })
+  // Same answer whether or not the address has an account, so this cannot be used to find accounts.
+  return { message: "If that email has an account, a reset link is on its way. Check your inbox." }
+}
+
+export async function updatePassword(_prev: { error: string } | null, formData: FormData) {
+  const password = String(formData.get("password") ?? "")
+  const confirm = String(formData.get("confirm") ?? "")
+  if (password.length < 8) return { error: "Use at least 8 characters for the password." }
+  if (password !== confirm) return { error: "The two passwords don't match." }
+
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) return { error: "This reset link has expired. Ask for a new one." }
+
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) return { error: error.message }
+  redirect("/app")
 }
