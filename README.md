@@ -189,3 +189,5 @@ A simple launch order:
 6. In Canada, once your revenue crosses the small-supplier threshold (currently $30,000 over four consecutive calendar quarters), you generally need to register for GST/HST and charge it on the subscription. Confirm that with an accountant. Stripe Tax can add the tax later. This README is not tax advice.
 
 Do not launch with the demo GST number `123456789RT0001`. Put your own number in Settings, or leave it blank until you have one.
+
+Deployment: hosted on Vercel, deployed automatically from the `main` branch of this repository.
